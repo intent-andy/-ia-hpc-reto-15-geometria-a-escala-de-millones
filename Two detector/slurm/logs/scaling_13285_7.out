@@ -1,0 +1,13 @@
+seed: 49
+N: 10000000
+N_coinc: 254082
+N_top_only: 277620
+N_bottom_only: 268498
+N_miss: 9199800
+acceptance: 0.0254082
+runtime: 620.3595161437988
+muons_per_second: 16119.685020970983
+job_id: 13304
+cpus: 1
+node: guane02
+commit: unknown

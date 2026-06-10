@@ -1,0 +1,15 @@
+ANGLE=80
+SEED=60
+seed: 60
+N: 10000000
+N_coinc: 236671
+N_top_only: 294139
+N_bottom_only: 286997
+N_miss: 9182193
+acceptance: 0.0236671
+runtime: 631.867683172226
+muons_per_second: 15826.098194793
+job_id: 12168
+cpus: 1
+node: guane02
+commit: unknown
