@@ -1,5 +1,8 @@
-# Virtual environments
 venv/
 .venv/
 env/
 .env/
+data/results/*.json
+data/results/logs/
+__pycache__/
+.DS_Store
