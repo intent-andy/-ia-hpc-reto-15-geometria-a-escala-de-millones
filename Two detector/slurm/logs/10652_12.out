@@ -1,0 +1,15 @@
+ANGLE=65
+SEED=54
+seed: 54
+N: 10000000
+N_coinc: 185586
+N_top_only: 345690
+N_bottom_only: 338610
+N_miss: 9130114
+acceptance: 0.0185586
+runtime: 627.978173494339
+muons_per_second: 15924.120331055019
+job_id: 11864
+cpus: 1
+node: guane05
+commit: unknown

@@ -1,0 +1,14 @@
+seed: 44
+N: 10000000
+N_coinc: 254499
+N_top_only: 277198
+N_bottom_only: 269004
+N_miss: 9199299
+acceptance: 0.0254499
+runtime: 616.0541207790375
+muons_per_second: 16232.3400862158
+job_id: 12453
+cpus: 1
+node: guane01
+commit: unknown
+/var/lib/slurm/slurmd/job12453/slurm_script: line 20: --output-dir: command not found
