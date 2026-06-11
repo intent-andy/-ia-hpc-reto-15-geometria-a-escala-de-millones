@@ -1,0 +1,16 @@
+{
+  "config": {
+    "Lx_cm": 7.0,
+    "Ly_cm": 4.0,
+    "d_cm": 8.0,
+    "seed": 42,
+    "n_muons": 10000000
+  },
+  "results": {
+    "n_coincident": 8732,
+    "accept_prob": 0.0008732,
+    "acceptance_geom_cm2_sr": 4.2158096,
+    "wall_time_s": 3.7432,
+    "rate_MHz": 2.67
+  }
+}
