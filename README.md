@@ -3,7 +3,7 @@
 ## 👥 Autores y Afiliaciones
 * **Neptali Stalin Gil Martorelli** — *Universidad de los Andes (ULA)*
 * **Cristian Salvador Usca Cargua**
-* **Andrés Santiago Caña Blanca**
+* **Andrés Santiago Caña Blanca** - *Universidad Simón Bolívar*
 * **Jorge Fabricio Gallegos Maldonado**
 
 **Módulo:** RETO 15: HPC — Geometría a escala de millones: aceptancia del MuNRA - simulación, paralelización y scaling en cluster.  
