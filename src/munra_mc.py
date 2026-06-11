@@ -1,33 +1,37 @@
 #!/usr/bin/env python3
 """
 munra_mc.py — Simulación Monte Carlo de aceptancia geométrica del MuNRA.
-Geometría rectangular (7x4 cm) con separación provisional de 8 cm.
+Captura metadatos de SLURM y Git requeridos por el Reto 15.
 """
 import numpy as np
 import argparse
 import json
 import time
+import os
+import socket
+import subprocess
 
 def sample_cos2theta(n, rng):
     """Muestreo exacto de θ con PDF p(θ) = 3 cos²θ sinθ, θ ∈ [0, π/2]."""
     u = rng.random(n)
     return np.arccos((1.0 - u) ** (1.0 / 3.0))
 
+def get_git_commit():
+    """Obtiene el hash corto del commit actual de Git."""
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"]).decode("utf-8").strip()
+    except Exception:
+        return "no-git-repository"
+
 def simulate(n_muons, Lx=7.0, Ly=4.0, d=8.0, seed=42):
     """
     Simula el paso de muones cósmicos por dos planos rectangulares.
-    
-    Parámetros:
-      n_muons : número de muones a generar
-      Lx, Ly  : dimensiones del centellador (cm)
-      d       : separación entre planos (cm) [PROVISIONAL: 8.0]
-      seed    : semilla para reproducibilidad
+    Captura métricas físicas y metadatos del entorno HPC.
     """
     rng = np.random.default_rng(seed)
     t0 = time.time()
 
-    # 1) Definir área de generación (más grande que el detector para captar ángulos)
-    # Usamos un margen de 4*d para cubrir ángulos hasta ~75 grados con alta probabilidad
+    # 1) Definir área de generación
     margin = 4.0 * d
     side_x_gen = Lx + 2 * margin
     side_y_gen = Ly + 2 * margin
@@ -41,7 +45,7 @@ def simulate(n_muons, Lx=7.0, Ly=4.0, d=8.0, seed=42):
     theta = sample_cos2theta(n_muons, rng)
     phi   = rng.uniform(0, 2*np.pi, n_muons)
 
-    # Pendientes de la trayectoria (z crece hacia abajo)
+    # Pendientes de la trayectoria
     tx = np.tan(theta) * np.cos(phi)
     ty = np.tan(theta) * np.sin(phi)
 
@@ -49,7 +53,7 @@ def simulate(n_muons, Lx=7.0, Ly=4.0, d=8.0, seed=42):
     x1 = x0 + tx * d
     y1 = y0 + ty * d
 
-    # 5) Evaluar coincidencia (ambos impactos dentro del área activa)
+    # 5) Evaluar coincidencia
     half_x = Lx / 2.0
     half_y = Ly / 2.0
     
@@ -59,17 +63,34 @@ def simulate(n_muons, Lx=7.0, Ly=4.0, d=8.0, seed=42):
 
     n_coincident = int(coincident.sum())
     accept_prob  = n_coincident / n_muons
-
-    # Aceptancia geométrica (G) en cm²·sr
-    # Nota: Como integramos sobre 2π sr (hemisferio superior), G = prob * area_gen
     acceptance_geom = accept_prob * area_gen
 
     wall_time = time.time() - t0
     
+    # --- CAPTURA DE METADATOS DE ENTORNO (HPC & GIT) ---
+    job_id = os.environ.get("SLURM_JOB_ID", "local")
+    # Si es un Array Job, extrae el ID de la subtarea específica
+    array_task_id = os.environ.get("SLURM_ARRAY_TASK_ID", None)
+    if array_task_id:
+        job_id = f"{os.environ.get('SLURM_ARRAY_JOB_ID')}_{array_task_id}"
+
+    cpus_assigned = os.environ.get("SLURM_CPUS_PER_TASK", "1")
+    node_name = os.environ.get("SLURMD_NODENAME", socket.gethostname())
+    git_hash = get_git_commit()
+    
     return {
         "config": {
-            "Lx_cm": Lx, "Ly_cm": Ly, "d_cm": d,
-            "seed": seed, "n_muons": n_muons
+            "Lx_cm": Lx, 
+            "Ly_cm": Ly, 
+            "d_cm": d,
+            "seed": seed, 
+            "n_muons": n_muons
+        },
+        "hpc_metadata": {
+            "job_id": job_id,
+            "cores_allocated": int(cpus_assigned),
+            "node_id": node_name,
+            "commit_hash": git_hash
         },
         "results": {
             "n_coincident": n_coincident,
@@ -87,13 +108,18 @@ if __name__ == "__main__":
     p.add_argument("-o", "--output", type=str, default="resultado_mc.json", help="Archivo de salida")
     args = p.parse_args()
 
-    print(f" Iniciando simulación con {args.n_muons:,} muones...")
+    print(f"🚀 Iniciando simulación con {args.n_muons:,} muones...")
     res = simulate(args.n_muons, seed=args.seed)
     
-    # Guardar resultados
+    # Crear carpetas de salida si no existen (útil para estructuras complejas)
+    output_dir = os.path.dirname(args.output)
+    if output_dir and not os.path.exists(output_dir):
+        os.makedirs(output_dir, exist_ok=True)
+        
+    # Guardar resultados estructurados
     with open(args.output, "w") as f:
         json.dump(res, f, indent=2)
     
     print(f"✅ Simulación completada en {res['results']['wall_time_s']} s")
     print(f"📊 Aceptancia geométrica: {res['results']['acceptance_geom_cm2_sr']:.4f} cm²·sr")
-    print(f"💾 Resultados guardados en {args.output}")
+    print(f"💾 Resultados e historial HPC guardados en: {args.output}")
