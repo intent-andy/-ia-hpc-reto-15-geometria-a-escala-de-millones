@@ -14,17 +14,30 @@ simulación, paralelización y scaling en cluster.
 
 **Responsables:** Oscar Carrillo (HPC); Mario Rafael Ruiz V. (HPC); Jhann Reyes
 
+---
+
 ## 🎯 Objetivo del Proyecto
-Modelado geométrico y simulación Monte Carlo masiva ($\ge 10^9$ muones) del detector MuNRA mediante un esquema *embarrassingly parallel* utilizando SLURM Array Jobs en el clúster SCALAC, analizando métricas de *Strong* y *Weak Scaling*.
+Este repositorio contiene la solución al **Reto 15 del programa EL BONGÓ (HPC-2026)**. El objetivo es modelar la geometría real del detector de muones **MuNRA**, implementando una simulación Monte Carlo masiva ($\ge 10^9$ muones generados) bajo una distribución angular $\cos^2\theta$. 
+
+La paralelización masiva se ejecuta en el clúster **SCALAC** (servidor `guane`) mediante un esquema *embarrassingly parallel* utilizando SLURM Array Jobs con semillas independientes, garantizando un análisis riguroso de *Strong Scaling* y *Weak Scaling*.
+
+---
 
 ## 📂 Estructura del Repositorio
-* `src/munra_mc.py`: Script central de simulación física y captura de metadatos (SLURM/Git).
-* `slurm/`: Contiene los scripts de lote (`job_single.sh` para escalamiento y `job_array.sh` para producción masiva).
-* `analysis/procesar_resultados.py`: Pipeline que consolida los JSONs y calcula la aceptancia integrada con incertidumbre binomial.
-* `dashboard/app.py`: Interfaz interactiva en Streamlit para la visualización de resultados y curvas de rendimiento.
+El proyecto está estructurado de forma modular siguiendo las buenas prácticas de software científico:
 
-## 🚀 Guía de Ejecución rápida
-
-1. **Simulación en el Clúster:** Enviar el arreglo de tareas a SLURM:
-   ```bash
-   sbatch slurm/job_array.sh
+```text
+ia-hpc-reto-15-geometria-a-escala-de-millones/
+├── src/
+│   └── munra_mc.py                 # Motor de simulación física y captura de metadatos (SLURM/Git)
+├── slurm/
+│   ├── job_single.sh               # Script de lote para pruebas individuales de Strong Scaling
+│   └── job_array.sh                # Script de lote (Array Job 1-100) para simulación masiva (10^9 muones)
+├── analysis/
+│   └── procesar_resultados.py      # Pipeline de consolidación estadística e incertidumbre binomial
+├── dashboard/
+│   └── app.py                      # Interfaz interactiva en Streamlit para visualización de curvas y aceptancia
+├── data/
+│   └── results/                    # Directorio local/remoto para outputs (JSON, CSV, logs de SLURM)
+├── requirements.txt                # Archivo de dependencias del entorno para reproducibilidad exactas
+└── README.md                       # Documentación principal del proyecto
