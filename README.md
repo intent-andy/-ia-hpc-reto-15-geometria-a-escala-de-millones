@@ -86,7 +86,7 @@ Este proceso generará de forma automática el archivo compilado data/results/re
 ### Paso 4: Inicialización del Dashboard Interactivo
 Para explorar de manera gráfica las curvas de escalamiento computacional (*Speedup* y Eficiencia por núcleos), los metadatos de los nodos físicos del clúster y la aceptancia del detector, encienda la interfaz web local con:
 ```bash
-streamlit run dashboard/app.py
+streamlit run dashboard/main.py
 ```
 ## 🔬 Resumen Teórico y Métricas Clave
 
