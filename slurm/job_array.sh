@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=munra_array
-#SBATCH --partition=guane
+#SBATCH --partition=legacy
 #SBATCH --array=1-100              # Crea 100 subtareas independientes (IDs del 1 al 100)
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
