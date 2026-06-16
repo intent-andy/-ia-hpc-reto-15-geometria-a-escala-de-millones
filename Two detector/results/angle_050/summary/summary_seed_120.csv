@@ -1,2 +1,0 @@
-seed,detector_angle,detector_distance,generation_area_cm2,dx_detector,dz_detector,N_total,N_coinc,N_top_only,N_bottom_only,N_miss,acceptance,cpu_time,runtime,start_timestamp,end_timestamp,muons_per_second,job_id,cpus,node,commit_hash
-120,50.0,52.0,40000.0,-33.42495570370005,39.834311042186854,10000000,125804,406128,399736,9068332,0.0125804,607.1515673109999,610.7511796951294,1781033809.7327025,1781034420.483888,16373.279876416664,11632,1,guane03,unknown
