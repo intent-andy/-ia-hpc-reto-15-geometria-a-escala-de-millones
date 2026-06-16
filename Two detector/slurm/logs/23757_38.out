@@ -1,0 +1,15 @@
+ANGLE=35
+SEED=39
+seed: 39
+N: 10000000
+N_coinc: 45023
+N_top_only: 572385
+N_bottom_only: 499736
+N_miss: 8882856
+acceptance: 0.0045023
+runtime: 619.5518317222595
+muons_per_second: 16140.69959603142
+job_id: 24404
+cpus: 1
+node: guane03
+commit: unknown

@@ -1,0 +1,10 @@
+Launching weak scaling with 1 tasks
+sbatch: error: Unable to open file slurm/run_scaling.sh
+Launching weak scaling with 2 tasks
+sbatch: error: Unable to open file slurm/run_scaling.sh
+Launching weak scaling with 4 tasks
+sbatch: error: Unable to open file slurm/run_scaling.sh
+Launching weak scaling with 8 tasks
+sbatch: error: Unable to open file slurm/run_scaling.sh
+Launching weak scaling with 16 tasks
+sbatch: error: Unable to open file slurm/run_scaling.sh
