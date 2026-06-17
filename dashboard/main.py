@@ -1,23 +1,23 @@
-"""
-Página principal del dashboard
-"""
-
 import streamlit as st
 
-# Configuración de la página
+# Configuración global de la página
 st.set_page_config(
     page_title="Dashboard MuNRA - HPC",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-# Panel de navegación lateral
-pages = [
-    st.Page("inicio.py", title="Inicio", default=True),
-    st.Page("geometria.py", title="Geometría y Simulación"),
-    st.Page("aceptancia.py", title="Aceptancia Geométrica"),
-    st.Page("escalamiento.py", title="Análisis de Scaling"),
-    st.Page("app.py", title="Resultados Neptali")
-]
+# Definición del panel de navegación lateral agrupado por dominios
+pages = {
+    "Información General": [
+        st.Page("pages/01_inicio.py", title="Inicio y Contexto", default=True),
+    ],
+    "Resultados y Analítica": [
+        st.Page("pages/02_analisis_fisico.py", title="Análisis Físico (Aceptancia)"),
+        st.Page("pages/03_rendimiento_hpc.py", title="Rendimiento HPC (Scaling)")
+    ]
+}
 
+# Ejecución del enrutador de Streamlit
 navigation = st.navigation(pages)
 navigation.run()
