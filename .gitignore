@@ -22,6 +22,7 @@ Thumbs.db
 *.log
 *.out
 *.pid
+*.err
 logs/
 results/logs/
 

@@ -13,10 +13,10 @@ scaling_data = defaultdict(list)
 files = glob.glob(
     "scaling/weak_*/angle_*/summary/*.csv"
 )
-
 for filename in files:
 
-    parts = filename.split("/")
+    # Normaliza la ruta para que funcione tanto en Windows como en Linux
+    parts = filename.replace("\\", "/").split("/")
 
     weak_tag = parts[1]      # weak_1, weak_2, ...
 

@@ -25,7 +25,7 @@ mkdir -p data/results/logs
 # Variables dinámicas del arreglo
 MUONS_PER_TASK=10000000            # 10^7 muones por tarea x 100 tareas = 10^9 muones totales
 SEED=$SLURM_ARRAY_TASK_ID          # La semilla cambia de forma única en cada subtarea (1, 2, ..., 100)
-OUTPUT_FILE="data/results/res_job_${SLURM_ARRAY_JOB_ID}_task_${SEED}.json"
+OUTPUT_FILE="data/results/res_task_${SEED}.json"
 
 echo "Lanzando subtarea Array ID: $SLURM_ARRAY_TASK_ID en el nodo de cómputo: $SLURMD_NODENAME"
 

@@ -119,8 +119,8 @@ python3 simulate.py --n 10000 --seed 1 --detector-angle 5 --output-dir results -
 2. **En el clúster (SLURM):** Utilice los scripts en bash para disparar los trabajos iterativos.
 
 ```bash
-bash slurm/launcher_angles.sh   # Lanza los SLURM Arrays para barrido angular (5° a 90°)
-bash slurm/launcher_scaling.sh  # Lanza las pruebas de Weak/Strong Scaling
+sbatch slurm/launcher_angles.sh   # Lanza los SLURM Arrays para barrido angular (5° a 90°)
+sbatch slurm/launcher_scaling.sh  # Lanza las pruebas de Weak/Strong Scaling
 
 ```
 

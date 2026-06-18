@@ -1,0 +1,22 @@
+{
+  "config": {
+    "Lx_cm": 7.0,
+    "Ly_cm": 4.0,
+    "d_cm": 8.0,
+    "seed": 58,
+    "n_muons": 10000000
+  },
+  "hpc_metadata": {
+    "job_id": "26956_58",
+    "cores_allocated": 1,
+    "node_id": "guane06",
+    "commit_hash": "no-git-repository"
+  },
+  "results": {
+    "n_coincident": 8769,
+    "accept_prob": 0.0008769,
+    "acceptance_geom_cm2_sr": 4.2336732,
+    "wall_time_s": 2.9976,
+    "rate_MHz": 3.34
+  }
+}
